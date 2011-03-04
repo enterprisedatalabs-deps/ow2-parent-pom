@@ -32,8 +32,8 @@
   <name>OW2 Consortium</name>
   <description>
     The OW2 Consortium is an open source community committed to making available to everyone the
-    best and most reliable middleware technology. OW2 mission is to develop open source code
-    middleware and to foster a vibrant community and business ecosystem.
+    best and most reliable middle-ware technology. OW2 mission is to develop open source code
+    middle-ware and to foster a vibrant community and business ecosystem.
   </description>
 
   <!-- Consortium description -->
@@ -42,7 +42,7 @@
     <url>http://www.ow2.org</url>
   </organization>
 
-  <!-- OW2 Logo can be refered using the '${organization.logo}' property -->
+  <!-- OW2 Logo can be referred using the '${organization.logo}' property -->
   <properties>
     <organization.logo>
       http://www.ow2.org/xwiki/bin/download/NewsEvents/MarketingResources/ow2_logo_small_transp.png
@@ -99,7 +99,8 @@
   <!-- Repositories -->
   <repositories>
 
-    <!-- Only list the snapshot repository here since the main repository is synched to central -->
+    <!-- Only list the snapshot repository here since the
+         main repository is synchronized to central -->
     <repository>
       <id>ow2-snapshot</id>
       <name>OW2 Snapshot Repository</name>
