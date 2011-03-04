@@ -3,7 +3,7 @@
   - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
   - OW2 Consortium
   - Copyright (C) 2007-2011 Bull S.A.S.
-  - Contact: tc@ow2.org
+  - Contact: technology-coucil@ow2.org
   -
   - This library is free software; you can redistribute it and/or
   - modify it under the terms of the GNU Lesser General Public
@@ -42,11 +42,21 @@
     <url>http://www.ow2.org</url>
   </organization>
 
-  <!-- OW2 Logo can be referred using the '${organization.logo}' property -->
+  <!-- TODO Needs to be changed in the future
+       with a reference to a page explaining how to do releases -->
+  <url>http://www.ow2.org</url>
+
   <properties>
+    <!-- OW2 Logo can be referred using the '${organization.logo}' property -->
     <organization.logo>
       http://www.ow2.org/xwiki/bin/download/NewsEvents/MarketingResources/ow2_logo_small_transp.png
     </organization.logo>
+    <!-- Avoid the annoying warning -->
+    <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+
+    <!-- Use properties so they could be overridden if needed -->
+    <ow2DistMgmtSnapshotsUrl>http://repository.ow2.org/nexus/content/repositories/snapshots</ow2DistMgmtSnapshotsUrl>
+    <ow2DistMgmtReleasesUrl>http://repository.ow2.org/nexus/service/local/staging/deploy/maven2</ow2DistMgmtReleasesUrl>
   </properties>
 
   <!-- Source Code Management -->
@@ -59,11 +69,10 @@
   <!-- Distribution -->
   <distributionManagement>
 
-    <!-- Site omitted - each project must provide their own --> 
+    <!-- Site omitted - each project must provide their own -->
 
     <!-- Release Repository (with staging):
-      Refer to this server in your settings.xml using the
-      'ow2.release' ID -->
+         Refer to this server in your settings.xml using the 'ow2.release' ID -->
     <repository>
       <id>ow2.release</id>
       <name>OW2 Maven Releases Repository</name>
@@ -71,20 +80,28 @@
     </repository>
 
     <!-- Snapshots Repository:
-      Refer to this server in your settings.xml using the
-      'ow2.snapshot' ID -->
+         Refer to this server in your settings.xml using the 'ow2.snapshot' ID -->
     <snapshotRepository>
       <id>ow2.snapshot</id>
       <name>OW2 Maven Snapshots Repository</name>
-      <url>http://repository.ow2.org/nexus/content/repositories/snapshots</url>
+      <url>${ow2DistMgmtSnapshotsUrl}</url>
     </snapshotRepository>
   </distributionManagement>
 
-  <!-- TODO, Do we need all theses plugin repositories declaration here ? -->
+  <!-- ============================================================================================
+     - TODO Remove the snapshots repositories from the super pom
+     - Explanation:
+     -  http://www.sonatype.com/people/2010/03/why-external-repos-are-being-phased-out-of-central/
+     ============================================================================================ -->
 
   <!-- Plugin Repositories -->
+  <!-- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+    - Used to search plugins, plugins dependencies and build extensions
+    - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -->
   <pluginRepositories>
 
+    <!-- Only list the snapshot repository here since the
+         main repository is synchronized to central -->
     <pluginRepository>
       <id>ow2-plugin-snapshot</id>
       <name>OW2 Snapshot Plugin Repository</name>
@@ -113,13 +130,123 @@
 
   <build>
     <plugins>
+
+      <!-- Enforce Maven version usage: excludes some that are known with defects -->
       <plugin>
         <groupId>org.apache.maven.plugins</groupId>
-        <artifactId>maven-release-plugin</artifactId>
-        <version>2.1</version>
-      </plugin>        
+        <artifactId>maven-enforcer-plugin</artifactId>
+        <version>1.0-beta-1</version>
+        <executions>
+          <execution>
+            <id>enforce-maven</id>
+            <goals>
+              <goal>enforce</goal>
+            </goals>
+            <configuration>
+              <rules>
+                <requireMavenVersion>
+                  <version>(,2.1.0),(2.1.0,2.2.0),(2.2.0,)</version>
+                  <message>Maven 2.1.0 and 2.2.0 produce incorrect GPG signatures and checksums respectively.</message>
+                </requireMavenVersion>
+              </rules>
+            </configuration>
+          </execution>
+        </executions>
+      </plugin>
     </plugins>
+
+    <pluginManagement>
+      <plugins>
+        <!-- Default configuration of the maven-release-plugin:
+             * 'release' profile not used
+             * use 'ow2-release' profile
+           -->
+        <plugin>
+          <groupId>org.apache.maven.plugins</groupId>
+          <artifactId>maven-release-plugin</artifactId>
+          <version>2.1</version>
+          <configuration>
+            <mavenExecutorId>forked-path</mavenExecutorId>
+
+            <!-- Do not use the default release profile, use our own instead -->
+            <useReleaseProfile>false</useReleaseProfile>
+
+            <!-- Our own release profile -->
+            <arguments>-Pow2-release</arguments>
+          </configuration>
+        </plugin>
+      </plugins>
+    </pluginManagement>
+
   </build>
+
+  <profiles>
+    <profile>
+
+      <id>ow2-release</id>
+      <build>
+        <plugins>
+          <!-- - - - - - - - - - - - - - - - - - - - - -->
+          <!--  Attach the sources to the project      -->
+          <!-- - - - - - - - - - - - - - - - - - - - - -->
+          <plugin>
+            <groupId>org.apache.maven.plugins</groupId>
+            <artifactId>maven-source-plugin</artifactId>
+            <version>2.1.2</version>
+
+            <executions>
+              <execution>
+                <id>attach-sources</id>
+                <goals>
+                  <goal>jar-no-fork</goal>
+                </goals>
+              </execution>
+            </executions>
+
+          </plugin>
+
+          <!-- - - - - - - - - - - - - - - - - - - - - -->
+          <!--  Attach the javadoc to the project      -->
+          <!-- - - - - - - - - - - - - - - - - - - - - -->
+          <plugin>
+            <groupId>org.apache.maven.plugins</groupId>
+            <artifactId>maven-javadoc-plugin</artifactId>
+            <version>2.7</version>
+            <executions>
+              <execution>
+
+                <id>attach-javadocs</id>
+                <goals>
+                  <goal>jar</goal>
+                </goals>
+              </execution>
+            </executions>
+          </plugin>
+          <plugin>
+
+            <!-- - - - - - - - - - - - - - - - - - - - - -->
+            <!--  Sign all the artifacts                 -->
+            <!-- - - - - - - - - - - - - - - - - - - - - -->
+            <groupId>org.apache.maven.plugins</groupId>
+            <artifactId>maven-gpg-plugin</artifactId>
+            <version>1.1</version>
+            <executions>
+              <execution>
+                <id>sign-artifacts</id>
+                <phase>verify</phase>
+
+                <goals>
+                  <goal>sign</goal>
+                </goals>
+              </execution>
+            </executions>
+          </plugin>
+        </plugins>
+      </build>
+
+    </profile>
+  </profiles>
+
 
 </project>
 
