@@ -48,6 +48,15 @@
        with a reference to a page explaining how to do releases -->
   <url>http://www.ow2.org</url>
 
+  <!-- Who worked on this project ? -->
+  <developers>
+    <developer>
+      <id>sauthieg</id>
+      <name>Guillaume Sauthier</name>
+      <email>guillaume.sauthier@ow2.org</email>
+    </developer>
+  </developers>
+
   <properties>
     <!-- OW2 Logo can be referred using the '${organization.logo}' property -->
     <organization.logo>
