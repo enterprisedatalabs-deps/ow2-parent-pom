@@ -38,6 +38,15 @@
       ii) to foster a vibrant community and business ecosystem.
   </description>
 
+  <!-- License of this POM -->
+  <licenses>
+    <license>
+      <name>The Apache Software License, Version 2.0</name>
+      <url>http://www.apache.org/licenses/LICENSE-2.0.txt</url>
+      <distribution>repo</distribution>
+    </license>
+  </licenses>
+
   <!-- Consortium description -->
   <organization>
     <name>OW2 Consortium</name>
