@@ -72,9 +72,9 @@
 
   <!-- Source Code Management -->
   <scm>
-    <connection>scm:git:git@git.ow2.org:ow2/pom.git</connection>
-    <developerConnection>scm:git:git@git.ow2.org:ow2/pom.git</developerConnection>
-    <url>http://git.ow2.org/ow2/pom</url>
+    <connection>scm:git:git@gitorious.ow2.org:ow2/pom.git</connection>
+    <developerConnection>scm:git:git@gitorious.ow2.org:ow2/pom.git</developerConnection>
+    <url>http://gitorious.ow2.org/ow2/pom</url>
   </scm>
 
   <!-- Distribution -->
