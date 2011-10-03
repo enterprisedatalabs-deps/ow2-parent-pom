@@ -190,9 +190,8 @@
 
             <!-- Do not use the default release profile, use our own instead -->
             <useReleaseProfile>false</useReleaseProfile>
-
             <!-- Our own release profile -->
-            <arguments>-Pow2-release</arguments>
+            <releaseProfiles>ow2-release</releaseProfiles>
           </configuration>
         </plugin>
       </plugins>
