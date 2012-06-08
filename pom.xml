@@ -78,6 +78,7 @@
     <ow2DistMgmtSnapshotsUrl>http://repository.ow2.org/nexus/content/repositories/snapshots</ow2DistMgmtSnapshotsUrl>
     <ow2DistMgmtReleasesUrl>http://repository.ow2.org/nexus/service/local/staging/deploy/maven2</ow2DistMgmtReleasesUrl>
     <ow2SourceAssemblyDescriptorRef>project</ow2SourceAssemblyDescriptorRef>
+    <ow2ReleaseProfiles>ow2-release</ow2ReleaseProfiles>
   </properties>
 
   <!-- Source Code Management -->
@@ -192,7 +193,7 @@
             <!-- Do not use the default release profile, use our own instead -->
             <useReleaseProfile>false</useReleaseProfile>
             <!-- Our own release profile -->
-            <releaseProfiles>ow2-release</releaseProfiles>
+            <releaseProfiles>${ow2ReleaseProfiles}</releaseProfiles>
           </configuration>
         </plugin>
       </plugins>
