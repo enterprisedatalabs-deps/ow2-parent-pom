@@ -2,8 +2,8 @@
 <!--
   - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
   - OW2 Consortium
-  - Copyright (C) 2007-2011 Bull S.A.S.
-  - Contact: technology-coucil@ow2.org
+  - Copyright (C) 2007-2012 Bull S.A.S.
+  - Contact: technology-council@ow2.org
   -
   - This library is free software; you can redistribute it and/or
   - modify it under the terms of the GNU Lesser General Public
@@ -77,6 +77,7 @@
     <!-- Use properties so they could be overridden if needed -->
     <ow2DistMgmtSnapshotsUrl>http://repository.ow2.org/nexus/content/repositories/snapshots</ow2DistMgmtSnapshotsUrl>
     <ow2DistMgmtReleasesUrl>http://repository.ow2.org/nexus/service/local/staging/deploy/maven2</ow2DistMgmtReleasesUrl>
+    <ow2SourceAssemblyDescriptorRef>project</ow2SourceAssemblyDescriptorRef>
   </properties>
 
   <!-- Source Code Management -->
@@ -260,6 +261,34 @@
               </execution>
             </executions>
           </plugin>
+
+          <!-- - - - - - - - - - - - - - - - - - - - - -->
+          <!--  Generates a source assembly            -->
+          <!-- - - - - - - - - - - - - - - - - - - - - -->
+          <plugin>
+            <groupId>org.apache.maven.plugins</groupId>
+            <artifactId>maven-assembly-plugin</artifactId>
+            <version>2.3</version>
+            <executions>
+              <execution>
+                <id>source-release-assembly</id>
+                <phase>package</phase>
+                <goals>
+                  <goal>single</goal>
+                </goals>
+                <configuration>
+                  <!-- Assemblies are not attached by default -->
+                  <attach>false</attach>
+                  <!-- Do not execute that plugin for all modules -->
+                  <runOnlyAtExecutionRoot>true</runOnlyAtExecutionRoot>
+                  <descriptorRefs>
+                    <descriptorRef>${ow2SourceAssemblyDescriptorRef}</descriptorRef>
+                  </descriptorRefs>
+                </configuration>
+              </execution>
+            </executions>
+          </plugin>
+
         </plugins>
       </build>
 
