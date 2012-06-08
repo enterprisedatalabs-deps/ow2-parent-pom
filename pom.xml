@@ -242,11 +242,11 @@
               </execution>
             </executions>
           </plugin>
-          <plugin>
 
-            <!-- - - - - - - - - - - - - - - - - - - - - -->
-            <!--  Sign all the artifacts                 -->
-            <!-- - - - - - - - - - - - - - - - - - - - - -->
+          <!-- - - - - - - - - - - - - - - - - - - - - -->
+          <!--  Sign all the artifacts                 -->
+          <!-- - - - - - - - - - - - - - - - - - - - - -->
+          <plugin>
             <groupId>org.apache.maven.plugins</groupId>
             <artifactId>maven-gpg-plugin</artifactId>
             <version>1.1</version>
