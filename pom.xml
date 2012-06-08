@@ -278,8 +278,6 @@
                   <goal>single</goal>
                 </goals>
                 <configuration>
-                  <!-- Assemblies are not attached by default -->
-                  <attach>false</attach>
                   <!-- Do not execute that plugin for all modules -->
                   <runOnlyAtExecutionRoot>true</runOnlyAtExecutionRoot>
                   <descriptorRefs>
