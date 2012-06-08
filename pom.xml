@@ -285,6 +285,8 @@
                   <descriptorRefs>
                     <descriptorRef>${ow2SourceAssemblyDescriptorRef}</descriptorRef>
                   </descriptorRefs>
+                  <!-- Use GNU Tar -->
+                  <tarLongFileMode>gnu</tarLongFileMode>
                 </configuration>
               </execution>
             </executions>
