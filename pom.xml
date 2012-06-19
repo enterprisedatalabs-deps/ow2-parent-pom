@@ -69,8 +69,9 @@
     <!-- Use properties so they could be overridden if needed -->
     <ow2DistMgmtSnapshotsUrl>http://repository.ow2.org/nexus/content/repositories/snapshots</ow2DistMgmtSnapshotsUrl>
     <ow2DistMgmtReleasesUrl>http://repository.ow2.org/nexus/service/local/staging/deploy/maven2</ow2DistMgmtReleasesUrl>
-    <ow2SourceAssemblyDescriptorRef>project</ow2SourceAssemblyDescriptorRef>
+    <ow2SourceAssemblyDescriptorRef>source-release</ow2SourceAssemblyDescriptorRef>
     <ow2ReleaseProfiles>ow2-release</ow2ReleaseProfiles>
+    <maven-source-assemblies.version>1.0.0</maven-source-assemblies.version>
   </properties>
 
   <!-- Source Code Management -->
@@ -280,6 +281,13 @@
                 </configuration>
               </execution>
             </executions>
+            <dependencies>
+              <dependency>
+                <groupId>org.ow2</groupId>
+                <artifactId>maven-source-assemblies</artifactId>
+                <version>${maven-source-assemblies.version}</version>
+              </dependency>
+            </dependencies>
           </plugin>
 
         </plugins>
