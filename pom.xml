@@ -71,7 +71,7 @@
     <ow2DistMgmtReleasesUrl>http://repository.ow2.org/nexus/service/local/staging/deploy/maven2</ow2DistMgmtReleasesUrl>
     <ow2SourceAssemblyDescriptorRef>source-release</ow2SourceAssemblyDescriptorRef>
     <ow2ReleaseProfiles>ow2-release</ow2ReleaseProfiles>
-    <maven-source-assemblies.version>1.0.0</maven-source-assemblies.version>
+    <maven-source-assemblies.version>1.0.1</maven-source-assemblies.version>
   </properties>
 
   <!-- Source Code Management -->
