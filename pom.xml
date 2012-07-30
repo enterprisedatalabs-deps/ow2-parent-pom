@@ -72,6 +72,13 @@
     <ow2SourceAssemblyDescriptorRef>source-release</ow2SourceAssemblyDescriptorRef>
     <ow2ReleaseProfiles>ow2-release</ow2ReleaseProfiles>
     <maven-source-assemblies.version>1.0.1</maven-source-assemblies.version>
+
+    <!-- Used plugins default versions (make them overridable) -->
+    <maven-assembly-plugin.version>2.3</maven-assembly-plugin.version>
+    <maven-gpg-plugin.version>1.1</maven-gpg-plugin.version>
+    <maven-javadoc-plugin.version>2.7</maven-javadoc-plugin.version>
+    <maven-source-plugin.version>2.1.2</maven-source-plugin.version>
+    <maven-release-plugin.version>2.1</maven-release-plugin.version>
   </properties>
 
   <!-- Source Code Management -->
@@ -179,7 +186,7 @@
         <plugin>
           <groupId>org.apache.maven.plugins</groupId>
           <artifactId>maven-release-plugin</artifactId>
-          <version>2.1</version>
+          <version>${maven-release-plugin.version}</version>
           <configuration>
             <mavenExecutorId>forked-path</mavenExecutorId>
 
@@ -206,7 +213,7 @@
           <plugin>
             <groupId>org.apache.maven.plugins</groupId>
             <artifactId>maven-source-plugin</artifactId>
-            <version>2.1.2</version>
+            <version>${maven-source-plugin.version}</version>
 
             <executions>
               <execution>
@@ -225,7 +232,7 @@
           <plugin>
             <groupId>org.apache.maven.plugins</groupId>
             <artifactId>maven-javadoc-plugin</artifactId>
-            <version>2.7</version>
+            <version>${maven-javadoc-plugin.version}</version>
             <executions>
               <execution>
 
@@ -243,7 +250,7 @@
           <plugin>
             <groupId>org.apache.maven.plugins</groupId>
             <artifactId>maven-gpg-plugin</artifactId>
-            <version>1.1</version>
+            <version>${maven-gpg-plugin.version}</version>
             <executions>
               <execution>
                 <id>sign-artifacts</id>
@@ -262,7 +269,7 @@
           <plugin>
             <groupId>org.apache.maven.plugins</groupId>
             <artifactId>maven-assembly-plugin</artifactId>
-            <version>2.3</version>
+            <version>${maven-assembly-plugin.version}</version>
             <executions>
               <execution>
                 <id>source-release-assembly</id>
