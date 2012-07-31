@@ -18,7 +18,7 @@
 
   <groupId>org.ow2</groupId>
   <artifactId>ow2</artifactId>
-  <version>1.5-SNAPSHOT</version>
+  <version>1.5</version>
   <packaging>pom</packaging>
 
   <name>OW2 Consortium</name>
@@ -86,6 +86,7 @@
     <connection>scm:git:git@gitorious.ow2.org:ow2/pom.git</connection>
     <developerConnection>scm:git:git@gitorious.ow2.org:ow2/pom.git</developerConnection>
     <url>http://gitorious.ow2.org/ow2/pom</url>
+    <tag>ow2-1.5</tag>
   </scm>
 
   <!-- Distribution -->
