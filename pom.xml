@@ -85,9 +85,9 @@
 
   <!-- Source Code Management -->
   <scm>
-    <connection>scm:git:git@gitorious.ow2.org:ow2/pom.git</connection>
-    <developerConnection>scm:git:git@gitorious.ow2.org:ow2/pom.git</developerConnection>
-    <url>http://gitorious.ow2.org/ow2/pom</url>
+    <connection>scm:git:git@gitlab.ow2.org:ow2-lifecycle/ow2-parent-pom.git</connection>
+    <developerConnection>scm:git:git@gitlab.ow2.org:ow2-lifecycle/ow2-parent-pom.git</developerConnection>
+    <url>https://gitlab.ow2.org/ow2-lifecycle/ow2-parent-pom/</url>
     <tag>HEAD</tag>
   </scm>
 
