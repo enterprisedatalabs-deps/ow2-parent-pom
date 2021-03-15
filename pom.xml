@@ -65,9 +65,15 @@
     <!-- Use properties so they could be overridden if needed -->
     <ow2DistMgmtSnapshotsUrl>https://repository.ow2.org/nexus/content/repositories/snapshots</ow2DistMgmtSnapshotsUrl>
     <ow2DistMgmtReleasesUrl>https://repository.ow2.org/nexus/service/local/staging/deploy/maven2</ow2DistMgmtReleasesUrl>
+
+    <!-- Properties needed in the usage of Maven release plugin with configuration packaged in org.ow2:maven-source-assemblies dependency -->
+    <!-- id of the assembly configuration as defined in `source-release.xml` packaged in maven-source-assemblies -->
     <ow2SourceAssemblyDescriptorRef>source-release</ow2SourceAssemblyDescriptorRef>
-    <ow2ReleaseProfiles>ow2-release</ow2ReleaseProfiles>
+    <!-- Version of OW2 Maven artifact org.ow2:maven-source-assemblies that store Maven assembly configuration -->
     <maven-source-assemblies.version>1.0.1</maven-source-assemblies.version>
+
+    <!-- Name of OW2 profile enabled by Maven release plugin when performing a release -->
+    <ow2ReleaseProfiles>ow2-release</ow2ReleaseProfiles>
 
     <!-- Used plugins default versions (make them overridable) -->
     <maven-assembly-plugin.version>2.3</maven-assembly-plugin.version>
@@ -187,9 +193,7 @@
           <configuration>
             <mavenExecutorId>forked-path</mavenExecutorId>
 
-            <!-- Do not use the default release profile, use our own instead -->
-            <useReleaseProfile>false</useReleaseProfile>
-            <!-- Our own release profile -->
+            <!-- Enable OW2 specific release profile -->
             <releaseProfiles>${ow2ReleaseProfiles}</releaseProfiles>
           </configuration>
         </plugin>
