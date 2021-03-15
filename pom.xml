@@ -21,11 +21,11 @@
   <version>2.0.0-SNAPSHOT</version>
   <packaging>pom</packaging>
 
-  <name>OW2 Consortium</name>
+  <name>OW2</name>
   <description>
-    The OW2 Consortium is an open source community committed to making available to everyone
-    the best and most reliable middleware technology, including generic enterprise applications
-    and cloud computing technologies. The mission of the OW2 Consortium is to
+    OW2 is an open source community committed to making available to everyone
+    the best and most reliable open source software, including generic enterprise applications
+    and cloud computing technologies. The mission of OW2 is to
       i) develop open source code for middleware, generic enterprise applications and cloud computing and
       ii) to foster a vibrant community and business ecosystem.
   </description>
@@ -41,13 +41,13 @@
 
   <!-- Consortium description -->
   <organization>
-    <name>OW2 Consortium</name>
-    <url>http://www.ow2.org</url>
+    <name>OW2</name>
+    <url>https://www.ow2.org</url>
   </organization>
 
   <!-- TODO Needs to be changed in the future
        with a reference to a page explaining how to do releases -->
-  <url>http://www.ow2.org</url>
+  <url>https://www.ow2.org</url>
 
   <!-- Who worked on this project ? -->
   <developers>
@@ -59,10 +59,6 @@
   </developers>
 
   <properties>
-    <!-- OW2 Logo can be referred using the '${organization.logo}' property -->
-    <organization.logo>
-      http://www.ow2.org/xwiki/bin/download/NewsEvents/MarketingResources/ow2_logo_small_transp.png
-    </organization.logo>
     <!-- Avoid the annoying warning -->
     <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
 
