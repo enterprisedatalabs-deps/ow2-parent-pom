@@ -45,9 +45,8 @@
     <url>https://www.ow2.org</url>
   </organization>
 
-  <!-- TODO Needs to be changed in the future
-       with a reference to a page explaining how to do releases -->
-  <url>https://www.ow2.org</url>
+  <!-- Project repository on GitLab -->
+  <url>https://gitlab.ow2.org/ow2-lifecycle/ow2-parent-pom/</url>
 
   <!-- Who worked on this project ? -->
   <developers>
