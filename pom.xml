@@ -35,7 +35,7 @@
     <licenses>
         <license>
             <name>The Apache Software License, Version 2.0</name>
-            <url>http://www.apache.org/licenses/LICENSE-2.0.txt</url>
+            <url>https://www.apache.org/licenses/LICENSE-2.0.txt</url>
             <distribution>repo</distribution>
         </license>
     </licenses>
@@ -49,7 +49,7 @@
     <!-- Project repository on GitLab -->
     <url>https://gitlab.ow2.org/ow2-lifecycle/ow2-parent-pom/</url>
 
-    <!-- Who worked on this project ? -->
+    <!-- Who worked on this project? -->
     <developers>
         <developer>
             <id>sauthieg</id>
@@ -84,10 +84,10 @@
 
         <!-- Used plugins default versions (make them overridable) -->
         <maven-assembly-plugin.version>3.3.0</maven-assembly-plugin.version>
-        <maven-gpg-plugin.version>1.6</maven-gpg-plugin.version>
-        <maven-javadoc-plugin.version>3.2.0</maven-javadoc-plugin.version>
+        <maven-gpg-plugin.version>3.0.1</maven-gpg-plugin.version>
+        <maven-javadoc-plugin.version>3.3.0</maven-javadoc-plugin.version>
         <maven-source-plugin.version>3.2.1</maven-source-plugin.version>
-        <maven-release-plugin.version>3.0.0-M1</maven-release-plugin.version>
+        <maven-release-plugin.version>3.0.0-M4</maven-release-plugin.version>
         <maven-enforcer-plugin.version>3.0.0-M3</maven-enforcer-plugin.version>
         <maven-clean-plugin.version>3.1.0</maven-clean-plugin.version>
         <maven-resources-plugin.version>3.2.0</maven-resources-plugin.version>
@@ -145,7 +145,6 @@
       - Used to search plugins, plugins dependencies and build extensions
       - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -->
     <pluginRepositories>
-
         <!-- Only list the snapshot repository here since the
              main repository is synchronized to central -->
         <pluginRepository>
@@ -156,7 +155,6 @@
                 <enabled>false</enabled>
             </releases>
         </pluginRepository>
-
     </pluginRepositories>
 
     <!-- Repositories -->
@@ -193,6 +191,7 @@
                     <failFast>true</failFast>
                     <rules>
                         <requireMavenVersion>
+                            <!-- Using a range version with a unique version number to avoid default behaviour (i.e.: >=) -->
                             <version>[${maven.version}]</version>
                             <message>Force Maven version to aim for reproducible builds.</message>
                         </requireMavenVersion>
@@ -273,7 +272,6 @@
                     <artifactId>maven-site-plugin</artifactId>
                     <version>${maven-site-plugin.version}</version>
                 </plugin>
-
                 <plugin>
                     <groupId>org.codehaus.mojo</groupId>
                     <artifactId>versions-maven-plugin</artifactId>
@@ -283,6 +281,7 @@
                             <phase>validate</phase>
                             <goals>
                                 <goal>display-property-updates</goal>
+                                <goal>display-plugin-updates</goal>
                             </goals>
                         </execution>
                     </executions>
@@ -308,7 +307,6 @@
 
     <profiles>
         <profile>
-
             <id>ow2-release</id>
             <build>
                 <plugins>
@@ -318,7 +316,6 @@
                     <plugin>
                         <groupId>org.apache.maven.plugins</groupId>
                         <artifactId>maven-source-plugin</artifactId>
-
                         <executions>
                             <execution>
                                 <id>attach-sources</id>
@@ -356,7 +353,6 @@
                             <execution>
                                 <id>sign-artifacts</id>
                                 <phase>verify</phase>
-
                                 <goals>
                                     <goal>sign</goal>
                                 </goals>
@@ -396,13 +392,9 @@
                             </dependency>
                         </dependencies>
                     </plugin>
-
                 </plugins>
             </build>
-
         </profile>
     </profiles>
-
-
 </project>
 
