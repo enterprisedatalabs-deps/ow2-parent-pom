@@ -77,7 +77,7 @@
         <!-- id of the assembly configuration as defined in `source-release.xml` packaged in maven-source-assemblies -->
         <ow2SourceAssemblyDescriptorRef>source-release</ow2SourceAssemblyDescriptorRef>
         <!-- Version of OW2 Maven artifact org.ow2:maven-source-assemblies that store Maven assembly configuration -->
-        <maven-source-assemblies.version>2.0.0-SNAPSHOT</maven-source-assemblies.version>
+        <maven-source-assemblies.version>2.0.0</maven-source-assemblies.version>
 
         <!-- Name of OW2 profile enabled by Maven release plugin when performing a release -->
         <ow2ReleaseProfiles>ow2-release</ow2ReleaseProfiles>
