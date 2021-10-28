@@ -3,7 +3,7 @@ stages:
   - test
   - package
 
-image: maven:3.8.1-openjdk-11
+image: openjdk:11-jdk-slim
 
 variables:
   MAVEN_OPTS: "-Dmaven.repo.local=.m2/repository"
@@ -16,17 +16,17 @@ cache:
 build:
   stage: build
   script:
-    - mvn compile
+    - ./mvnw compile
 
 test:
   stage: test
   script:
-    - mvn test
+    - ./mvnw test
 
 package:
   stage: package
   script:
-    - mvn package
+    - ./mvnw package
   artifacts:
     paths:
       - pom.xml
