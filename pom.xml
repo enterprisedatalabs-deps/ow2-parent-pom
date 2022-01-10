@@ -91,7 +91,7 @@
         <maven-site-plugin.version>3.10.0</maven-site-plugin.version>
 
         <!-- Freeze required Maven version to be able to do reproducible builds -->
-        <maven.version>3.8.3</maven.version>
+        <maven.version>3.8.4</maven.version>
     </properties>
 
     <!-- Source Code Management -->
