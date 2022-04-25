@@ -75,7 +75,7 @@
         <!-- Used plugins default versions (make them overridable) -->
         <maven-assembly-plugin.version>3.3.0</maven-assembly-plugin.version>
         <maven-gpg-plugin.version>3.0.1</maven-gpg-plugin.version>
-        <maven-javadoc-plugin.version>3.3.2</maven-javadoc-plugin.version>
+        <maven-javadoc-plugin.version>3.4.0</maven-javadoc-plugin.version>
         <maven-source-plugin.version>3.2.1</maven-source-plugin.version>
         <maven-release-plugin.version>3.0.0-M5</maven-release-plugin.version>
         <maven-enforcer-plugin.version>3.0.0</maven-enforcer-plugin.version>
@@ -88,7 +88,7 @@
         <maven-dependency-plugin.version>3.3.0</maven-dependency-plugin.version>
         <versions-maven-plugin.version>2.10.0</versions-maven-plugin.version>
         <maven-deploy-plugin.version>3.0.0-M2</maven-deploy-plugin.version>
-        <maven-site-plugin.version>3.11.0</maven-site-plugin.version>
+        <maven-site-plugin.version>3.12.0</maven-site-plugin.version>
 
         <!-- Freeze required Maven version to be able to do reproducible builds -->
         <maven.version>3.8.4</maven.version>
